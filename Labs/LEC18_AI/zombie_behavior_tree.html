@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>좀비 행동 트리</title>
+<style>
+  html, body { margin: 0; background: #f4f7fb; }
+  body { width: 1600px; height: 1000px; font-family: Arial, "Malgun Gothic", sans-serif; }
+  .canvas { position: relative; width: 1600px; height: 1000px; }
+  h1 { position: absolute; left: 70px; top: 35px; margin: 0; color: #16263d; font-size: 34px; }
+  .subtitle { position: absolute; left: 72px; top: 88px; color: #52657d; font-size: 18px; }
+  .node { position: absolute; min-width: 220px; padding: 17px 20px; border: 3px solid #3867a6; border-radius: 16px; background: #eaf2ff; color: #16263d; text-align: center; font-weight: 700; font-size: 20px; box-shadow: 0 4px 10px #b9c7d9; z-index: 2; box-sizing: border-box; }
+  .leaf { width: 190px; min-width: 190px; padding: 13px 8px; background: #fffdf0; border-color: #c68a22; font-size: 16px; }
+  .root { left: 620px; top: 140px; }
+  .flee { left: 55px; top: 330px; }
+  .chase { left: 475px; top: 330px; }
+  .wander-selector { left: 1050px; top: 330px; }
+  .flee-condition { left: 20px; top: 570px; }
+  .flee-read { left: 220px; top: 570px; }
+  .flee-move { left: 420px; top: 570px; }
+  .chase-condition { left: 665px; top: 570px; }
+  .chase-read { left: 865px; top: 570px; }
+  .chase-move { left: 1065px; top: 570px; }
+  .ball { left: 850px; top: 780px; }
+  .random { left: 1210px; top: 780px; }
+  svg { position: absolute; inset: 0; z-index: 1; }
+  line { stroke: #71839b; stroke-width: 4; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>좀비 행동 트리</h1>
+  <div class="subtitle">우선순위: 도망 → 추적 → 공 탐색 → 무작위 이동</div>
+  <svg width="1600" height="1000" aria-hidden="true">
+    <line x1="755" y1="205" x2="195" y2="330"/><line x1="755" y1="205" x2="615" y2="330"/><line x1="755" y1="205" x2="1190" y2="330"/>
+    <line x1="195" y1="410" x2="130" y2="570"/><line x1="195" y1="410" x2="330" y2="570"/><line x1="195" y1="410" x2="530" y2="570"/>
+    <line x1="615" y1="410" x2="775" y2="570"/><line x1="615" y1="410" x2="975" y2="570"/><line x1="615" y1="410" x2="1175" y2="570"/>
+    <line x1="1190" y1="410" x2="990" y2="780"/><line x1="1190" y1="410" x2="1350" y2="780"/>
+  </svg>
+  <div class="node root">좀비 목적지 선택<br><small>셀렉터</small></div>
+  <div class="node flee">소년에게서 도망<br><small>시퀀스</small></div>
+  <div class="node chase">소년 추적<br><small>시퀀스</small></div>
+  <div class="node wander-selector">이동 목적지 선택<br><small>셀렉터</small></div>
+  <div class="node leaf flee-condition">공 개수 부족?<br>소년에게서 도망</div>
+  <div class="node leaf flee-read">블랙보드에서<br>목적지 설정</div>
+  <div class="node leaf flee-move">목적지로 이동</div>
+  <div class="node leaf chase-condition">소년이 가까운가?<br>소년을 목적지로 설정</div>
+  <div class="node leaf chase-read">블랙보드에서<br>목적지 설정</div>
+  <div class="node leaf chase-move">목적지로 이동</div>
+  <div class="node leaf ball">주변에 공이 있는가?<br>공을 목적지로 설정<br><small>→ 목적지로 이동</small></div>
+  <div class="node leaf random">무작위 목적지 설정<br><small>→ 목적지로 이동</small></div>
+</div>
+</body>
+</html>

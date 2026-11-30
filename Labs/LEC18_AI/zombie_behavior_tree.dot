@@ -1,0 +1,42 @@
+digraph ZombieBehaviorTree {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.5]
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, color="#444444", fillcolor="#EAF2FF"]
+    edge [color="#555555", arrowsize=0.7]
+
+    root [label="Zombie Target Selector\nSelector"]
+    flee [label="Flee From Boy\nSequence"]
+    flee_condition [label="Outnumbered?\nFlee From Boy"]
+    read_flee [label="Set Target From Blackboard"]
+    move_flee [label="Move To Target"]
+    chase [label="Chase Boy\nSequence"]
+    boy [label="Boy Nearby?\nSet Boy Target"]
+    read_boy [label="Set Target From Blackboard"]
+    move_boy [label="Move To Target"]
+    wander_selector [label="Wander Target Selector\nSelector"]
+    collect_ball [label="Collect Nearby Ball\nSequence"]
+    ball_condition [label="Ball Nearby?\nSet Ball Target"]
+    read_ball [label="Set Target From Blackboard"]
+    move_ball [label="Move To Target"]
+    wander [label="Wander Randomly\nSequence"]
+    random_target [label="Set Random Target"]
+    read_random [label="Set Target From Blackboard"]
+    move_random [label="Move To Target"]
+
+    root -> flee
+    root -> chase
+    root -> wander_selector
+    flee -> flee_condition
+    flee -> read_flee
+    flee -> move_flee
+    chase -> boy
+    chase -> read_boy
+    chase -> move_boy
+    wander_selector -> collect_ball
+    wander_selector -> wander
+    collect_ball -> ball_condition
+    collect_ball -> read_ball
+    collect_ball -> move_ball
+    wander -> random_target
+    wander -> read_random
+    wander -> move_random
+}
