@@ -91,25 +91,3 @@ def handle_collisions():
                     b.handle_collision(group, a)
 
 
-# ---------------- [LEC19] 게임 데이터 저장 / 불러오기 ----------------
-
-SAVE_FILE = 'game.sav'
-
-
-# [실습 4] save(): 게임 월드(world)와 충돌 그룹(collision_pairs)을 SAVE_FILE 에 통째로 저장한다.
-#   - 파일 맨 위에 import pickle 을 추가한다.
-#   - 파일을 'wb' 로 열고, pickle.dump() 로 [world, collision_pairs] 를 저장한다.
-#   - 저장하려면 각 객체(Boy, Zombie, Ball, Ground)에 __getstate__ 가 있어야 한다. (각 파일의 [실습 4] 참고)
-# fill here
-
-
-# [실습 5] load(): SAVE_FILE 에서 world 와 collision_pairs 를 불러온다.
-#   - 파일을 'rb' 로 열고, pickle.load() 로 읽는다.
-#   - 모듈 변수 world, collision_pairs 를 바꾸는 것이므로 global 선언이 필요하다.
-#   - 불러오려면 각 객체에 __setstate__ 가 있어야 한다. (각 파일의 [실습 5] 참고)
-# fill here
-
-
-# [실습 5] all_objects(): 게임 월드의 모든 객체를 하나씩 꺼내 준다.
-#   - 모든 층(layer)의 모든 객체를 차례로 돌려준다. 리스트에 모아서 return 해도 되고, yield 를 써도 된다.
-# fill here
