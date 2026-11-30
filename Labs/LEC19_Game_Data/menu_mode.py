@@ -66,14 +66,6 @@ def handle_events():
             create_new_world()
             game_framework.change_mode(play_mode)
             return  # 모드를 바꿨으므로 남은 이벤트는 처리하지 않는다.
-        elif event.type == SDL_KEYDOWN and event.key == SDLK_l:
-            if not os.path.exists(game_world.SAVE_FILE):
-                print('저장된 게임이 없습니다. N 으로 새 게임을 시작하세요.')
-                continue
-            print('Load Saved World!')
-            load_saved_world()
-            game_framework.change_mode(play_mode)
-            return
 
 
 def update():

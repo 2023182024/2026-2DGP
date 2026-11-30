@@ -16,14 +16,6 @@ class Ball:
         self.y = y if y is not None else random.randint(100, get_canvas_height() - 100)
         self.radius = 10.5
 
-    # [실습 4] __getstate__(self): 공은 위치(x, y)만 저장한다.
-    # fill here
-
-    # [실습 5] __setstate__(self, state): 저장해 둔 위치로 공을 다시 만든다.
-    #   - 불러올 때는 __init__ 이 호출되지 않는다. 그래서 프로그램을 새로 켜서 바로 불러오면
-    #     클래스 변수인 Ball.image 가 아직 None 이다. __init__ 을 직접 불러서 이미지를 읽게 한다.
-    # fill here
-
     def update(self):
         pass  # 바닥에 놓여 있는 공은 움직이지 않는다.
 

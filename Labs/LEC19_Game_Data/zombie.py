@@ -208,16 +208,6 @@ class Zombie:
         #         순찰 트리만 보려면 self.build_patrol_tree() 를 호출하면 된다.
         self.build_chase_or_patrol_tree()
 
-    # [실습 4] __getstate__(self): 저장(pickle)할 때 호출된다. 저장이 필요한 정보만 딕셔너리로 돌려준다.
-    #   - 저장할 것: name, x, y, size, ball_count, loc_no
-    #   - 이미지, 블랙보드, 행동 트리 같은 것은 저장할 수 없고 저장할 필요도 없다. (불러올 때 새로 만든다)
-    # fill here
-
-    # [실습 5] __setstate__(self, state): 불러올(unpickle) 때 호출된다. 저장해 둔 정보(state)로 좀비를 다시 만든다.
-    #   - self.__init__(이름, x, y, 크기, loc_no) 를 불러서 트리, 블랙보드 등을 새로 만든다.
-    #   - __init__ 에서 0 이 되는 ball_count 는 저장해 둔 값으로 다시 넣는다.
-    # fill here
-
     # [5단계] 행동 트리 구성
     #   Sequence 'Wander' (루트)
     #    ├─ SetRandomLocation : 임의의 위치를 골라 블랙보드와 좀비의 목표 위치(tx, ty)에 설정

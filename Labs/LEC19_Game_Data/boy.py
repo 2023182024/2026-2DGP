@@ -84,14 +84,6 @@ class Boy:
             auto_transitions=False,
         )
 
-    # [실습 4] __getstate__(self): 저장할 정보만 딕셔너리로 돌려준다.
-    #   - 저장할 것: x, y, face_dir, ball_count  (이미지, 폰트, 상태 머신은 저장하지 않는다)
-    # fill here
-
-    # [실습 5] __setstate__(self, state): 저장해 둔 정보(state)로 소년을 다시 만든다.
-    #   - 저장하지 않은 정보는 self.__init__() 으로 초기값을 만들고,
-    #     저장해 둔 값은 self.__dict__.update(state) 로 덮어쓴다.
-    # fill here
 
     def on_enter_IDLE(self):
         self.states['IDLE'].enter(self)
